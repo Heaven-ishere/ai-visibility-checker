@@ -1,0 +1,145 @@
+{
+  "_about": "Settings for the checker (src/checks.js). Bots: 'answers' bots fetch pages to answer or cite live, 'training' bots collect data for future models (blocking those is a fair choice, so it costs no points). Points per group add up to 100. Kept in step with https://krunk.ai/tools/ai-visibility-checker/.",
+  "aiBots": [
+    {
+      "token": "OAI-SearchBot",
+      "owner": "OpenAI",
+      "assistant": "ChatGPT search",
+      "role": "answers",
+      "docsUrl": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "token": "ChatGPT-User",
+      "owner": "OpenAI",
+      "assistant": "ChatGPT (when a user asks about a page)",
+      "role": "answers",
+      "docsUrl": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "token": "Claude-SearchBot",
+      "owner": "Anthropic",
+      "assistant": "Claude search",
+      "role": "answers",
+      "docsUrl": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "Claude-User",
+      "owner": "Anthropic",
+      "assistant": "Claude (when a user asks about a page)",
+      "role": "answers",
+      "docsUrl": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "PerplexityBot",
+      "owner": "Perplexity",
+      "assistant": "Perplexity answers",
+      "role": "answers",
+      "docsUrl": "https://docs.perplexity.ai/guides/bots"
+    },
+    {
+      "token": "Googlebot",
+      "owner": "Google",
+      "assistant": "Google Search, AI Overviews and AI Mode",
+      "role": "answers",
+      "docsUrl": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+    },
+    {
+      "token": "Bingbot",
+      "owner": "Microsoft",
+      "assistant": "Bing and Microsoft Copilot",
+      "role": "answers",
+      "docsUrl": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"
+    },
+    {
+      "token": "GPTBot",
+      "owner": "OpenAI",
+      "assistant": "future OpenAI models (training)",
+      "role": "training",
+      "docsUrl": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "token": "ClaudeBot",
+      "owner": "Anthropic",
+      "assistant": "future Claude models (training)",
+      "role": "training",
+      "docsUrl": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "Google-Extended",
+      "owner": "Google",
+      "assistant": "Gemini models (training and grounding)",
+      "role": "training",
+      "docsUrl": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+    }
+  ],
+  "shopperQuestions": [
+    {
+      "id": "cod",
+      "question": "Do you have cash on delivery?",
+      "pattern": "cash[ -]on[ -]delivery|\\bcod\\b|pay on delivery"
+    },
+    {
+      "id": "deliveryTime",
+      "question": "How many days will delivery take?",
+      "pattern": "(?:deliver|dispatch|ship|reach|arriv|transit)\\w*[^.]{0,60}?\\b\\d{1,2}\\s*(?:(?:-|–|to)\\s*\\d{1,2}\\s*)?(?:business |working )?days|(?:dispatch|ship)\\w*[^.]{0,40}?\\b\\d{1,2}\\s*(?:(?:-|–|to)\\s*\\d{1,2}\\s*)?hours|\\b\\d{1,2}\\s*(?:-|–|to)\\s*\\d{1,2}\\s*(?:business |working )?days[^.]{0,40}?(?:deliver|dispatch|ship|reach|arriv)"
+    },
+    {
+      "id": "returnWindow",
+      "question": "Can I return it, and within how many days?",
+      "pattern": "(?:return|replace|exchange)\\w*[^.]{0,80}?\\b\\d{1,2}\\s*days|\\b\\d{1,2}[- ]days?\\s+(?:easy\\s+|free\\s+|hassle[- ]free\\s+)?(?:returns?|replacements?|exchanges?)"
+    },
+    {
+      "id": "exchange",
+      "question": "Can I exchange it for another size or colour?",
+      "pattern": "\\bexchanges?\\b"
+    },
+    {
+      "id": "shippingCost",
+      "question": "Is shipping free, or how much does it cost?",
+      "pattern": "free (?:shipping|delivery)|shipping (?:charges?|fees?|costs?)|delivery (?:charges?|fees?)"
+    },
+    {
+      "id": "contact",
+      "question": "How do I reach you (WhatsApp, phone, email)?",
+      "pattern": "wa\\.me/|api\\.whatsapp\\.com|whatsapp|tel:|\\+91[\\s-]?\\d|mailto:"
+    }
+  ],
+  "productPagePicking": {
+    "_about": "How the checker picks the product page it judges. Handles matching skipHandlePattern (whole words between - or _) look like ad, bundle or landing pages and are skipped unless the store has nothing else. Up to maxProductPagesToTry pages are opened until one carries product data.",
+    "skipHandlePattern": "(?:^|[-_])(?:meta|fb|facebook|ads?|combo|bundle|offer|lp|landing|gift-?cards?)(?:[-_]|$)",
+    "shopifyProductsToScan": 10,
+    "maxProductPagesToTry": 2
+  },
+  "groupPoints": {
+    "crawlers": 30,
+    "productData": 25,
+    "storeBasics": 15,
+    "shopperQuestions": 30
+  },
+  "productDataPoints": {
+    "productSchema": 10,
+    "priceAndStock": 6,
+    "imageAndBrand": 3,
+    "readableWithoutJavascript": 6
+  },
+  "storeBasicsPoints": {
+    "https": 3,
+    "titleAndDescription": 4,
+    "organizationSchema": 3,
+    "sitemap": 5
+  },
+  "scoreBands": [
+    {
+      "minScore": 80,
+      "label": "Easy for AI to read"
+    },
+    {
+      "minScore": 55,
+      "label": "Partly visible to AI"
+    },
+    {
+      "minScore": 0,
+      "label": "Hard for AI to read"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+measure,value
+check_dates,2026-12-09 to 2026-12-11
+stores_attempted,50
+stores_checked,47
+stores_blocking_the_check,3
+sectors,12
+score_median,91
+score_mean,84
+score_min,42
+score_max,100
+shopify_stores,38
+shopify_score_median,94
+other_platform_stores,9
+other_platform_score_median,60

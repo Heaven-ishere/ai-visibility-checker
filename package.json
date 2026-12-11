@@ -1,0 +1,40 @@
+{
+  "name": "ai-visibility-checker",
+  "version": "1.0.0",
+  "description": "Checks whether AI assistants (ChatGPT, Claude, Perplexity, Google AI, Copilot) can read an online store: AI bots in robots.txt, product data, store basics and shopper questions.",
+  "type": "module",
+  "bin": {
+    "ai-visibility-check": "bin/ai-visibility-check.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "data/settings.json",
+    "data/check-texts.json"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ai-visibility",
+    "geo",
+    "chatgpt",
+    "seo",
+    "ecommerce",
+    "shopify",
+    "robots-txt",
+    "structured-data"
+  ],
+  "homepage": "https://krunk.ai/tools/ai-visibility-checker/",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Heaven-ishere/ai-visibility-checker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Heaven-ishere/ai-visibility-checker/issues"
+  }
+}

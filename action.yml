@@ -1,0 +1,20 @@
+name: AI visibility check for online stores
+description: Checks whether ChatGPT, Claude, Perplexity, Google and Copilot can read an online store, and fails the step below a minimum score.
+author: Krunk.ai
+branding:
+  icon: search
+  color: blue
+inputs:
+  store:
+    description: The store address to check, e.g. yourstore.com
+    required: true
+  min-score:
+    description: Fail the step when the score (0-100) is below this number. Leave empty to only report.
+    required: false
+    default: ""
+outputs:
+  score:
+    description: The store's AI visibility score (0-100)
+runs:
+  using: node24
+  main: action/index.js

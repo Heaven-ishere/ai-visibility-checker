@@ -1,0 +1,17 @@
+check,pass,warn,fail,info,stores_checked,pass_rate_percent
+answerBots,47,0,0,0,47,100
+trainingBots,45,0,0,2,47,96
+productSchema,39,0,8,0,47,83
+priceAndStock,31,6,10,0,47,66
+imageAndBrand,38,1,8,0,47,81
+readableWithoutJavascript,33,0,14,0,47,70
+https,47,0,0,0,47,100
+titleAndDescription,47,0,0,0,47,100
+organizationSchema,37,10,0,0,47,79
+sitemap,46,0,1,0,47,98
+question_cod,33,0,14,0,47,70
+question_deliveryTime,29,0,18,0,47,62
+question_returnWindow,28,0,19,0,47,60
+question_exchange,29,0,18,0,47,62
+question_shippingCost,32,0,15,0,47,68
+question_contact,41,0,6,0,47,87
